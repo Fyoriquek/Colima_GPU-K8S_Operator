@@ -170,13 +170,14 @@ colima_gpu_operator_reconcile_errors_total       | Counter                    | 
 
 
 ---
-   
-#### Example 3.a.  Deploy the Operator into Colima k3s
-<i> Use the built-in --deploy flag to create the ServiceAccount, ClusterRole, ClusterRoleBinding, and Deployment: </i>
+### Examples
+
+#### .a. (no make commands) Deploy the Operator into Colima k3s
+<i> Use the built-in --deploy flag to create the ServiceAccount, ClusterRole, ClusterRoleBinding and Deployment: </i>
 ```
 colima-gpu-operator# go run ./cmd/operator --deploy
 ```
-#### Example 3.b. Pull a Model Declaratively
+#### .b. Pull a Model Declaratively
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: ai.apple.local/v1alpha1
@@ -204,7 +205,7 @@ colima-gpu-operator# kubectl get ollamamodels
  qwen-coder   qwen2.5-coder:1.5b   Ready   12s
 ```
 
-#### 4. Use Inference Pod to test Ollama
+#### .c. Use Inference Pod to test Ollama
 
 #### Apply pod-test.yaml and check logs
 
@@ -246,3 +247,22 @@ func main() {
     fmt.Println(Reverse("hello"))
 }```
 ```
+
+#### .d. Test Automatic Drift Detection & Self-Healing
+
+Delete the model directly on your Mac host outside of Kubernetes:
+```
+ollama rm qwen2.5-coder:1.5b
+```
+
+Within 30 seconds (the informer resync interval), the operator detects that qwen2.5-coder:1.5b is missing via /api/show, 
+increments colima_ollama_drift_recoveries_total, and automatically re-pulls it onto Metal GPU.
+
+#### .e. Delete a Model (Triggers Finalizer Cleanup)
+
+```
+kubectl delete ollamamodel qwen-coder
+```
+
+• reclaimPolicy: Delete (default): The operator's Finalizer calls Ollama's DELETE /api/delete API to remove the model weights from disk before releasing the Kubernetes resource. <br>
+• reclaimPolicy: Retain: The Kubernetes resource is removed while keeping the downloaded weights cached in Ollama. <br>
