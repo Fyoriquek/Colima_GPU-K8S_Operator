@@ -162,11 +162,9 @@ colima_gpu_advertised_cores                      | Gauge                      | 
 colima_gpu_active_pods                           | Gauge                      |  Number of running Pods currently allocated apple.local/gpu resources
 colima_gpu_allocated_cores                       | Gauge                      |  Total number of Apple Silicon GPU cores currently allocated to active Pods
 colima_ollama_model_ready                        | Gauge                      |  Whether an OllamaModel CR is Ready (1) or not (0)
-colima_ollama_model_pull_duration_seconds        | Gauge                      |  Time taken to download an Ollama model onto the host Metal GPU
-colima_gpu_allocated_cores                       | Gauge                      |  Total number of Apple Silicon GPU cores currently allocated to active Pods
-
-
-
+colima_ollama_model_pull_duration_seconds        | Histogram                  |  Time taken to download an Ollama model onto the host Metal GPU
+colima_ollama_drift_recoveries_total             | Counter                    |  Total out-of-band model deletions detected and re-pulled
+colima_gpu_operator_reconcile_errors_total       | Counter                    |  Total reconciliation errors by controller (node, model, or pod)
 
 ```
 
