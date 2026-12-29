@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: qwen-inference-test
+spec:
+  restartPolicy: Never
+  containers:
+    - name: client
+      image: python:3.12-alpine
+      env:
+        - name: OLLAMA_HOST
+          value: "http://host.lima.internal:11434"
+      command: ["python3", "-c"]
+      args:
+        - |
+          import json, os, urllib.request
+          req = urllib.request.Request(
+              os.environ["OLLAMA_HOST"] + "/api/generate",
+              data=json.dumps({
+                  "model": "qwen2.5-coder:1.5b",
+                  "prompt": "Write a 3-line Go function that reverses a string.",
+                  "stream": False
+              }).encode(),
+              headers={"Content-Type": "application/json"}
+          )
+          with urllib.request.urlopen(req) as resp:
+              print(json.loads(resp.read())["response"])
+      resources:
+        limits:
+          apple.local/gpu: "2"
