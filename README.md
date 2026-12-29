@@ -121,7 +121,7 @@ colima-gpu-operator/
 ### Prerequisites
 
 • macOS on Apple Silicon (M1/M2/M3/M4) <br>
-• Homebrew, Go 1.27+, Colima, Docker, kubectl, and Ollama  <br>
+• Homebrew, Go 1.22+, Colima, Docker, kubectl, and Ollama  <br>
 • a local registry to push Docker images
 ```
 brew install go colima docker kubectl ollama
@@ -178,13 +178,13 @@ colima_gpu_allocated_cores 0
 ---
 ### Examples
 
-#### .a. (no make commands) Deploy the Operator into Colima k3s
+#### a. (no make commands) Deploy the Operator into Colima k3s
 <i> Use the built-in --deploy flag to create the ServiceAccount, ClusterRole, ClusterRoleBinding and Deployment: </i>
 ```
 colima-gpu-operator# go run ./cmd/operator --deploy
 ```
 
-#### .b. Pull a Model Declaratively
+#### b. Pull a Model Declaratively
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: ai.apple.local/v1alpha1
@@ -212,9 +212,9 @@ colima-gpu-operator# kubectl get ollamamodels
  qwen-coder   qwen2.5-coder:1.5b   Ready   12s
 ```
 
-#### .c. Use Inference Pod to test Ollama
+#### c. Use Inference Pod to test Ollama
 
- Apply pod-test.yaml and check logs
+ Apply pod_test.yaml and check logs
 
 ```bash
 colima-gpu-operator# kubectl apply -f pod_test.yaml
@@ -255,7 +255,7 @@ func main() {
 }```
 ```
 
-#### .d. Test Automatic Drift Detection & Self-Healing
+#### d. Test Automatic Drift Detection & Self-Healing
 
 Delete the model directly on your Mac host outside of Kubernetes:
 ```
@@ -265,7 +265,7 @@ ollama rm qwen2.5-coder:1.5b
 Within 30 seconds (the informer resync interval), the operator detects that qwen2.5-coder:1.5b is missing via /api/show, 
 increments colima_ollama_drift_recoveries_total, and automatically re-pulls it onto Metal GPU.
 
-#### .e. Delete a Model (Triggers Finalizer Cleanup)
+#### e. Delete a Model (Triggers Finalizer Cleanup)
 
 ```
 kubectl delete ollamamodel qwen-coder
