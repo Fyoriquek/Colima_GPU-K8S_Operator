@@ -167,7 +167,13 @@ colima_ollama_drift_recoveries_total             | Counter                    | 
 colima_gpu_operator_reconcile_errors_total       | Counter                    |  Total reconciliation errors by controller (node, model, or pod)
 
 ```
-
+#### (local) Example metrics output
+```
+colima-gpu-operator# curl -s http://localhost:30080/metrics | grep ^colima_
+colima_gpu_active_pods 0
+colima_gpu_advertised_cores 32
+colima_gpu_allocated_cores 0
+```
 
 ---
 ### Examples
