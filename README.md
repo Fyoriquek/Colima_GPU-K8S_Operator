@@ -13,7 +13,7 @@ Because Kubernetes runs inside a Linux VM on macOS, Linux pods cannot natively a
 
 ---
 
-### Architecture, Reconciliation & Observability Flow
+### Architecture, Self-Healing Reconciliation & Observability Flow
 
    ```mermaid
   flowchart TD
