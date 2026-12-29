@@ -183,6 +183,7 @@ colima_gpu_allocated_cores 0
 ```
 colima-gpu-operator# go run ./cmd/operator --deploy
 ```
+
 #### .b. Pull a Model Declaratively
 ```bash
 cat <<EOF | kubectl apply -f -
@@ -213,7 +214,7 @@ colima-gpu-operator# kubectl get ollamamodels
 
 #### .c. Use Inference Pod to test Ollama
 
-#### Apply pod-test.yaml and check logs
+ Apply pod-test.yaml and check logs
 
 ```bash
 colima-gpu-operator# kubectl apply -f pod_test.yaml
