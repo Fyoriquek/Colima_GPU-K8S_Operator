@@ -137,7 +137,11 @@ colima start --kubernetes --cpu 4 --memory 4 --vm-type=vz --mount-type=virtiofs
 
 #### 2. Test, Build, Push, and Deploy via Makefile
 
-See all available targets with "make help" or run the full pipeline in one command:
+See all available targets with command:
+```
+make help
+```
+... or run the full pipeline in one command:
 ```
 make all
 ```
